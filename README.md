@@ -1,8 +1,8 @@
 # Shriyansh Singh | Portfolio
 
-A dotted, Gen-Z-flavoured developer portfolio for **Shriyansh Singh**, Software Engineer II at Philips India Limited (HL7, FHIR, Rhapsody, EMR workflows).
+Portfolio website of **Shriyansh Singh**, Software Engineer II at Philips India Limited (HL7, FHIR, Rhapsody, EMR workflows).
 
-The home page draws a **66,000-dot portrait** in WebGL that looks at your cursor. The other pages share the same dotted design language: pointer-lit dot grids, draggable stickers, scrolling tape and a prompt-driven chat guide.
+The home page renders a **66,000-dot WebGL portrait** that follows the cursor. The other pages share the same dotted design: pointer-lit dot grids, scrolling banners and a prompt-driven chat assistant.
 
 It is a **100% static site**. No build step, no framework, no server code, no API keys.
 
@@ -21,7 +21,7 @@ It is a **100% static site**. No build step, no framework, no server code, no AP
 | AI | `assistant.html` | Prompt playground, prompt coach, example prompts |
 | Resume | `resume.html` | Preview, download, print |
 | Contact | `contact.html` | Validated form, LinkedIn card and QR code |
-| 404 | `404.html` | Friendly not-found page |
+| 404 | `404.html` | Not-found page |
 
 **Ask Shri** (ShriBot) floats on every inner page. It is a local, rule-based guide: it answers from the content in `script.js` and never sends what you type anywhere. It can also fill and send the contact form for you.
 
@@ -71,7 +71,7 @@ Everything that is **not needed to run the website** lives here, so the public s
 - `TextFile.txt` is old private notes (outdated phone and email).
 - `Onload.gif` is an unused 3 MB image.
 
-`Unwanted/` is in `.gitignore`, so it is never published. Don't delete the file; it is your local toolbox.
+`Unwanted/` is in `.gitignore`, so it is never published. Keep it locally for development.
 
 ---
 
@@ -104,8 +104,6 @@ git commit -m "Publish portfolio"
 git push origin main
 ```
 
-After you know your final address, update the `<loc>` lines in `sitemap.xml` and the `Sitemap:` line in `robots.txt`.
-
 ---
 
 ## Customise
@@ -128,7 +126,7 @@ After you know your final address, update the `<loc>` lines in `sitemap.xml` and
 - `guard.js` prevents the site being embedded in another site's frame (clickjacking), only trusts known `localStorage` values, and strips control characters from anything sent.
 - All text from users or external APIs is inserted as text or HTML-escaped. There is no `eval`.
 - Contact form: honeypot field, minimum fill time, 45-second cooldown, length limits, and a no-JavaScript fallback that posts straight to Formspree.
-- **No secrets in the repo.** The old Spotify integration and its client secret were removed.
+- **No secrets in the repo.** A previous third-party music integration and its client secret have been removed.
 - Links to other sites use `rel="noreferrer"` or `rel="noopener noreferrer"`.
 
 **Reliability**
