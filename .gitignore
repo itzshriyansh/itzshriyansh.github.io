@@ -1,0 +1,6 @@
+# Not part of the public website
+Unwanted/
+local-private-config.json
+*.log
+Thumbs.db
+.DS_Store

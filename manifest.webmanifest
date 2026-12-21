@@ -1,0 +1,17 @@
+{
+    "name": "Shriyansh.io Portfolio",
+    "short_name": "Shriyansh.io",
+    "description": "Portfolio of Shriyansh Singh, Software Engineer II and Healthcare IT Specialist: HL7, FHIR, Rhapsody and EMR workflows.",
+    "start_url": "index.html",
+    "display": "standalone",
+    "background_color": "#0f110d",
+    "theme_color": "#0f110d",
+    "icons": [
+        {
+            "src": "Images/HeaderLogo.png",
+            "sizes": "1254x1254",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

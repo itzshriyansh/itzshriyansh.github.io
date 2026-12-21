@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /Unwanted/
+
+# Replace with your real address once you know it, e.g. https://itzshriyansh.github.io/sitemap.xml
+Sitemap: https://itzshriyansh.github.io/sitemap.xml

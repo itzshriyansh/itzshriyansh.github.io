@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io https://api.github.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive portfolio assistant for Shriyansh Singh, helping recruiters explore healthcare fit, projects, skills, certifications, and contact next steps.">
+    <meta name="keywords" content="Shriyansh Singh, AI Assistant, Portfolio Assistant, Healthcare IT, HL7, FHIR, Rhapsody, Software Engineer">
+    <meta name="author" content="Shriyansh Singh">
+    <meta name="theme-color" content="#0f110d">
+    <meta name="color-scheme" content="dark light">
+    <meta property="og:title" content="AI Assistant | Shriyansh.io">
+    <meta property="og:description" content="A guided assistant for quickly exploring Shriyansh Singh's portfolio, healthcare engineering fit, projects, skills, and next steps.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://itzshriyansh.github.io/Images/HeaderLogo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>AI Assistant | Shriyansh.io</title>
+    <link rel="canonical" href="https://itzshriyansh.github.io/assistant.html">
+    <meta property="og:url" content="https://itzshriyansh.github.io/assistant.html">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="Images/HeaderLogo.png" type="image/png">
+    <link rel="preload" href="Images/HeaderLogo.png" as="image">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dots.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/ScrollTrigger.min.js" defer></script>
+</head>
+<body data-page="assistant">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="site-loader" id="siteLoader" aria-hidden="true">
+        <div class="loader-mark">
+            <img src="Images/HeaderLogo.png" alt="">
+        </div>
+        <div class="loader-line"><span></span></div>
+    </div>
+
+    <div class="page-transition" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <header class="site-header" data-glass>
+        <nav class="nav-shell" aria-label="Primary navigation">
+            <a class="brand-link magnetic" href="index.html" aria-label="Shriyansh.io home">
+                <img src="Images/HeaderLogo.png" alt="" width="34" height="34">
+                <span>Shriyansh<span>.io</span></span>
+            </a>
+
+            <button class="nav-toggle magnetic" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryMenu">
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="primaryMenu">
+                <li><a href="about.html">About</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="certifications.html">Certs</a></li>
+                <li><a href="assistant.html" class="is-active" aria-current="page">AI</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-button magnetic" type="button" data-command-open aria-label="Open command palette">
+                    <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+                </button>
+                <button class="icon-button magnetic" type="button" data-theme-toggle aria-label="Toggle dark and light theme">
+                    <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-hero" aria-labelledby="pageTitle">
+            <div class="page-hero-orb" aria-hidden="true"></div>
+            <div class="section-kicker reveal">AI Assistant</div>
+            <h1 id="pageTitle" class="reveal">Ask the portfolio what matters first.</h1>
+            <p class="reveal">
+                A chat guide I built for recruiters, founders and engineering leaders who want my fit without digging through every page. It comes with a prompt coach and a pile of example prompts.
+            </p>
+            <div class="page-hero-actions reveal">
+                <a class="button button-primary magnetic" href="#assistant">
+                    <span>Start Exploring</span>
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                </a>
+                <a class="button button-secondary magnetic" href="contact.html">
+                    <span>Ask Directly</span>
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="section-panel ai-panel" id="assistant" aria-labelledby="assistantTitle">
+            <div class="section-kicker reveal">Prompt Playground</div>
+            <div class="section-heading">
+                <h2 id="assistantTitle" class="reveal">Type a question. Get the signal.</h2>
+                <p class="reveal">
+                    ShriBot answers from my real resume and work history, right in your browser. Short, specific prompts work best. Not sure what to ask? Use the prompt coach or grab an example below.
+                </p>
+            </div>
+
+            <div class="ai-lab">
+                <div class="ai-chat reveal" id="aiChat">
+                    <header class="ai-chat-head">
+                        <span class="agent-status"><i aria-hidden="true"></i>ShriBot online</span>
+                        <small>Runs locally. Nothing you type leaves your browser.</small>
+                    </header>
+                    <div class="ai-thread" id="aiThread" aria-live="polite">
+                        <noscript><p class="ai-noscript">Turn on JavaScript to chat with ShriBot, or open the Resume and Experience pages.</p></noscript>
+                    </div>
+                    <form class="ai-composer" id="aiForm" autocomplete="off">
+                        <label class="sr-only" for="aiInput">Type your question for ShriBot</label>
+                        <input id="aiInput" type="text" maxlength="160" placeholder="Try: What happens in an ICU install?" autocomplete="off" aria-describedby="aiHint" aria-controls="aiSuggest">
+                        <button type="submit"><span>Ask</span><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+                    </form>
+                    <div class="ai-meter" id="aiMeter" aria-hidden="true">
+                        <span data-pip="topic">Topic</span>
+                        <span data-pip="detail">Detail</span>
+                        <span data-pip="shape">Shape</span>
+                    </div>
+                    <p class="ai-hint" id="aiHint" aria-live="polite"></p>
+                    <div class="ai-suggest" id="aiSuggest" role="listbox" aria-label="Suggested prompts"></div>
+                </div>
+
+                <aside class="prompt-coach reveal" aria-labelledby="coachTitle">
+                    <span class="coach-tag"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Prompt coach</span>
+                    <h3 id="coachTitle">How to write a great prompt</h3>
+                    <p class="coach-formula">Topic <b>+</b> Detail <b>+</b> Shape</p>
+                    <ol class="coach-steps">
+                        <li><strong>Name the topic.</strong> Philips, HL7, projects, certs, skills, contact.</li>
+                        <li><strong>Add one detail.</strong> ICU install, Rhapsody, Altera awards, Android.</li>
+                        <li><strong>Pick a shape.</strong> "TL;DR", "What is...", "Tell me about...", "Why...".</li>
+                    </ol>
+                    <div class="coach-compare">
+                        <div class="is-meh"><span>Meh</span><p>tell me stuff</p></div>
+                        <div class="is-good"><span>Better</span><p>What happens in an ICU install?</p></div>
+                    </div>
+                    <h4>Fill-in templates</h4>
+                    <div class="coach-templates">
+                        <button type="button" data-fill="Tell me about ">Tell me about ___</button>
+                        <button type="button" data-fill="What is ">What is ___?</button>
+                        <button type="button" data-fill="Explain HL7 in simple words">Explain ___ simply</button>
+                        <button type="button" data-fill="Why should we hire you?">Why should we hire you?</button>
+                        <button type="button" data-fill="Message Shriyansh">Message Shriyansh</button>
+                    </div>
+                    <h4>Quick rules</h4>
+                    <ul class="coach-tips">
+                        <li>Keep it to one sentence and one question.</li>
+                        <li>Use "what is" for plain-English explainers.</li>
+                        <li>No answer? Add a topic word, or ask "what can you do".</li>
+                        <li>Want a human? Say "message Shriyansh" and I will open the form.</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section-panel ai-examples" id="examples" aria-labelledby="examplesTitle">
+            <div class="section-kicker reveal">Example Prompts</div>
+            <div class="section-heading">
+                <h2 id="examplesTitle" class="reveal">Steal these prompts.</h2>
+                <p class="reveal">
+                    Tap any prompt to run it in the chat above. Then tweak the wording and see how the answer changes.
+                </p>
+            </div>
+            <div class="example-grid">
+                <article class="example-card reveal">
+                    <h3><i class="fa-solid fa-bolt" aria-hidden="true"></i>Start here</h3>
+                    <div class="example-list">
+                        <button type="button" data-prompt="Give me the TL;DR">Give me the TL;DR</button>
+                        <button type="button" data-prompt="Why should we hire you?">Why should we hire you?</button>
+                        <button type="button" data-prompt="Show me the career timeline">Show me the career timeline</button>
+                        <button type="button" data-prompt="Are you open to work?">Are you open to work?</button>
+                    </div>
+                </article>
+                <article class="example-card reveal">
+                    <h3><i class="fa-solid fa-hospital" aria-hidden="true"></i>Hospital work</h3>
+                    <div class="example-list">
+                        <button type="button" data-prompt="Tell me about Philips">Tell me about Philips</button>
+                        <button type="button" data-prompt="What happens in an ICU install?">What happens in an ICU install?</button>
+                        <button type="button" data-prompt="Tell me about the PIH project">Tell me about the PIH project</button>
+                        <button type="button" data-prompt="Tell me about Altera">Tell me about Altera</button>
+                    </div>
+                </article>
+                <article class="example-card reveal">
+                    <h3><i class="fa-solid fa-book-open" aria-hidden="true"></i>Tech, explained</h3>
+                    <div class="example-list">
+                        <button type="button" data-prompt="What is HL7?">What is HL7?</button>
+                        <button type="button" data-prompt="What is FHIR?">What is FHIR?</button>
+                        <button type="button" data-prompt="What is Rhapsody?">What is Rhapsody?</button>
+                        <button type="button" data-prompt="What is interoperability?">What is interoperability?</button>
+                    </div>
+                </article>
+                <article class="example-card reveal">
+                    <h3><i class="fa-solid fa-certificate" aria-hidden="true"></i>Proof and skills</h3>
+                    <div class="example-list">
+                        <button type="button" data-prompt="What certifications do you have?">What certifications do you have?</button>
+                        <button type="button" data-prompt="Any awards?">Any awards?</button>
+                        <button type="button" data-prompt="What are your core competencies?">What are your core competencies?</button>
+                        <button type="button" data-prompt="What are the top skills?">What are the top skills?</button>
+                    </div>
+                </article>
+                <article class="example-card reveal">
+                    <h3><i class="fa-solid fa-code" aria-hidden="true"></i>Beyond healthcare</h3>
+                    <div class="example-list">
+                        <button type="button" data-prompt="Tell me about the Android app">Tell me about the Android app</button>
+                        <button type="button" data-prompt="Tell me about freelance work">Tell me about freelance work</button>
+                        <button type="button" data-prompt="How was this site made?">How was this site made?</button>
+                    </div>
+                </article>
+                <article class="example-card reveal">
+                    <h3><i class="fa-solid fa-dice" aria-hidden="true"></i>Just for fun</h3>
+                    <div class="example-list">
+                        <button type="button" data-prompt="Fun fact">Fun fact</button>
+                        <button type="button" data-prompt="Tell me a joke">Tell me a joke</button>
+                        <button type="button" data-prompt="Where are you based?">Where are you based?</button>
+                    </div>
+                </article>
+                <article class="example-card reveal">
+                    <h3><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Talk to him</h3>
+                    <div class="example-list">
+                        <button type="button" data-prompt="How can I contact you?">How can I contact you?</button>
+                        <button type="button" data-prompt="Message Shriyansh">Message Shriyansh</button>
+                        <button type="button" data-prompt="Show me the resume">Show me the resume</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <img src="Images/HeaderLogo.png" alt="" width="42" height="42">
+            <p>Shriyansh.io</p>
+        </div>
+        <p>Code. Create. Inspire. Built for 2026.</p>
+        <a href="#main" class="magnetic" aria-label="Back to top">
+            <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        </a>
+    </footer>
+
+    <div class="command-palette" id="commandPalette" role="dialog" aria-modal="true" aria-labelledby="commandTitle" hidden>
+        <div class="command-scrim" data-command-close></div>
+        <div class="command-panel">
+            <label for="commandInput" id="commandTitle">Command Palette</label>
+            <input id="commandInput" type="search" autocomplete="off" placeholder="Jump to a page">
+            <div class="command-list" role="listbox">
+                <button type="button" data-command-target="index.html">Home</button>
+                <button type="button" data-command-target="about.html">About</button>
+                <button type="button" data-command-target="experience.html">Experience</button>
+                <button type="button" data-command-target="projects.html">Projects</button>
+                <button type="button" data-command-target="skills.html">Skills</button>
+                <button type="button" data-command-target="certifications.html">Certifications</button>
+                <button type="button" data-command-target="assistant.html">AI Assistant</button>
+                <button type="button" data-command-target="resume.html">Resume</button>
+                <button type="button" data-command-target="contact.html">Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="certificate-modal" id="certificateModal" role="dialog" aria-modal="true" aria-labelledby="certificateTitle" hidden>
+        <button class="modal-close magnetic" type="button" data-modal-close aria-label="Close certificate">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <div class="certificate-viewer">
+            <h2 id="certificateTitle">Certificate</h2>
+            <img src="" alt="">
+        </div>
+    </div>
+
+    <script src="portfolio-source.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="email_script.js" defer></script>
+    <script src="dots.js" defer></script>
+</body>
+</html>
